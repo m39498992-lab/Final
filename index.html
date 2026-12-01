@@ -3,251 +3,232 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>CampusPulse | Modern Events & Attendance Hub</title>
+  <title>OUST Campus Events Portal | Obour University for Science & Technology</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Cairo:wght@600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <!-- Real ISO-18004 Scannable QR Code Generator Library -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <!-- SheetJS Library for Real Excel (.xlsx) Export -->
   <script src="https://cdn.sheetjs.com/xlsx-0.20.2/package/dist/xlsx.full.min.js"></script>
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
 
-  <!-- Custom Geometric Brand Emblem (No University Logo) -->
+  <!-- Reusable SVG Definition for Official OUST Pyramid Logo -->
   <svg width="0" height="0" style="position:absolute; visibility:hidden;">
     <defs>
-      <linearGradient id="pulseGrad" x1="0%" y1="0%" x2="100%" y2="100%">
-        <stop offset="0%" stop-color="#6366F1" />
-        <stop offset="55%" stop-color="#06B6D4" />
-        <stop offset="100%" stop-color="#10B981" />
-      </linearGradient>
-      <g id="campusPulseLogo">
-        <rect x="8" y="8" width="56" height="56" rx="16" fill="url(#pulseGrad)" />
-        <path d="M22 44 L36 22 L50 44 Z" fill="none" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round" />
-        <circle cx="36" cy="37" r="4.5" fill="#FDE047" />
+      <g id="oustOfficialPyramid">
+        <!-- Outer Gold Chevron -->
+        <path d="M50 8 L88 64 L76 64 L50 25 L24 64 L12 64 Z" fill="#C49A2C" />
+        <!-- Inner Left Gold Chevron -->
+        <path d="M35 38 L52 64 L41 64 L35 54 L29 64 L19 64 Z" fill="#C49A2C" />
+        <!-- Inner Right Gold Chevron -->
+        <path d="M65 38 L81 64 L70 64 L65 55 L59 64 L49 64 Z" fill="#C49A2C" />
+        <!-- Center Gold Diamond Accent -->
+        <polygon points="50,35 57,46 50,56 43,46" fill="#C49A2C" />
       </g>
     </defs>
   </svg>
 
-  <!-- ==================== 1. MODERN LANDING & SWITCH LOGIN ==================== -->
+  <!-- ==================== 1. LANDING & DUAL LOGIN SCREEN ==================== -->
   <div id="authScreen" class="landing-page">
+    <!-- Top Glass Navbar -->
     <header class="landing-navbar">
-      <div class="brand-lockup">
-        <svg viewBox="0 0 72 72" class="brand-svg"><use href="#campusPulseLogo"/></svg>
-        <div class="brand-text-col">
-          <span class="brand-name">CampusPulse</span>
-          <span class="brand-sub">Smart Events &amp; QR Hub</span>
+      <div class="brand-logo">
+        <div class="oust-official-lockup light-theme">
+          <div class="emblem-col">
+            <svg viewBox="0 0 100 68" class="pyramid-svg"><use href="#oustOfficialPyramid"/></svg>
+            <span class="oust-letters">OUST</span>
+          </div>
+          <div class="brand-divider"></div>
+          <div class="uni-name-col">
+            <span class="uni-main">OBOUR UNIVERSITY</span>
+            <span class="uni-sub">FOR SCIENCE &amp; TECHNOLOGY</span>
+            <span class="uni-ar">جامعة العبور للعلوم والتكنولوجيا</span>
+          </div>
         </div>
       </div>
 
-      <nav class="landing-nav-links" id="landingNav">
+      <nav class="landing-nav-links">
         <a href="#home" class="nav-pill active"><i class="fa-solid fa-house"></i> Home</a>
-        <a href="#features" onclick="showInfoModal('features'); return false;"><i class="fa-solid fa-wand-magic-sparkles"></i> Highlights</a>
-        <a href="#events" onclick="showInfoModal('events'); return false;"><i class="fa-regular fa-calendar-check"></i> Events</a>
-        <a href="#support" onclick="showInfoModal('support'); return false;"><i class="fa-regular fa-comment-dots"></i> Support</a>
+        <a href="#about" onclick="showInfoModal('about'); return false;"><i class="fa-regular fa-user"></i> About</a>
+        <a href="#events" onclick="showInfoModal('events'); return false;"><i class="fa-regular fa-calendar"></i> Events</a>
+        <a href="#contact" onclick="showInfoModal('contact'); return false;"><i class="fa-regular fa-clock"></i> Contact</a>
       </nav>
 
-      <div class="nav-right-actions">
+      <div style="display:flex; align-items:center; gap:14px;">
         <button type="button" class="theme-toggle-btn landing-theme-btn" onclick="toggleDarkMode()" title="Toggle Dark / Light Mode">
-          <i class="fa-solid fa-moon"></i> <span>Theme</span>
+          <i class="fa-solid fa-moon"></i> <span>Dark Mode</span>
         </button>
         <div class="landing-tagline">
-          Plan. Check-In. <span class="highlight-cyan">Shine.</span>
+          Discover. Participate. <span class="highlight-cyan">Connect.</span>
         </div>
       </div>
     </header>
 
+    <!-- Hero Main Split Section -->
     <main class="landing-hero">
       <div class="hero-container">
-        <!-- Left Side: Attractive Value Showcase -->
+        <!-- Left Side: Branding & Value Props -->
         <div class="hero-left">
-          <div class="live-pill">
-            <span class="pulse-dot"></span> Live QR Check-In • 2026 Edition
+          <div class="campus-live-pill">
+            <span class="pulse-dot"></span> Obour Campus • Fall / Winter 2026 Portal
           </div>
           <h1 class="hero-heading">
-            Vibrant Events.<br />
-            <span class="text-gradient">Instant Attendance.</span>
+            OUST<br />
+            Campus <span class="text-sky">Events Portal</span>
           </h1>
           <p class="hero-desc">
-            A sleek, mobile-ready event hub with per-event QR check-in rosters, smart passes, and instant analytics.
+            Your Gateway to University Events<br />
+            and Campus Activities
           </p>
 
           <div class="hero-features">
-            <div class="feature-card">
-              <div class="feature-circle"><i class="fa-solid fa-qrcode"></i></div>
-              <div>
-                <strong>Per-Event QR</strong>
-                <span>Separate attendee lists</span>
-              </div>
+            <div class="feature-item">
+              <div class="feature-circle"><i class="fa-regular fa-calendar-check"></i></div>
+              <span>Discover<br />Events</span>
             </div>
-            <div class="feature-card">
-              <div class="feature-circle"><i class="fa-solid fa-mobile-screen-button"></i></div>
-              <div>
-                <strong>Mobile First</strong>
-                <span>Clean spacing &amp; layout</span>
-              </div>
+            <div class="feature-item">
+              <div class="feature-circle"><i class="fa-solid fa-users"></i></div>
+              <span>Participate<br />Together</span>
             </div>
-            <div class="feature-card">
-              <div class="feature-circle"><i class="fa-solid fa-award"></i></div>
-              <div>
-                <strong>Live Ranks</strong>
-                <span>Points &amp; certificates</span>
-              </div>
+            <div class="feature-item">
+              <div class="feature-circle"><i class="fa-regular fa-handshake"></i></div>
+              <span>Connect<br />with Others</span>
             </div>
           </div>
 
-          <div class="hero-metrics-strip">
-            <div class="metric-chip">
-              <strong>5+</strong>
-              <span>Featured Events</span>
-            </div>
-            <div class="metric-chip">
-              <strong>100%</strong>
-              <span>QR Verified</span>
-            </div>
-            <div class="metric-chip">
-              <strong>24/7</strong>
-              <span>Mobile &amp; Desktop</span>
-            </div>
+          <div class="hero-quote">
+            <p>A More Active Campus...<br /><span>A Stronger Community</span></p>
+            <div class="quote-underline"></div>
           </div>
         </div>
 
-        <!-- Right Side: Single Switchable Login Card (Student Default, Admin via Switch) -->
-        <div class="hero-login-panel">
+        <!-- Right Side: Dual Glass Login Cards -->
+        <div class="hero-login-cards">
+          <!-- Student Login Card -->
           <div class="glass-login-card">
-            <!-- Mode Switch Bar -->
-            <div class="role-switch-bar" role="tablist" aria-label="Login role switch">
-              <button type="button" id="switchStudentBtn" class="role-switch-btn active" onclick="setAuthRole('student')">
-                <i class="fa-solid fa-graduation-cap"></i> Student
-              </button>
-              <button type="button" id="switchAdminBtn" class="role-switch-btn" onclick="setAuthRole('admin')" title="Switch to Admin Login">
-                <i class="fa-solid fa-sliders"></i> Admin Switch
-              </button>
+            <div class="card-top-icon">
+              <i class="fa-solid fa-graduation-cap"></i>
             </div>
+            <h2>Student Login</h2>
+            <p class="card-sub">Login to access your events</p>
 
-            <!-- Student Login Form (Shown by default) -->
-            <div id="studentLoginBox">
-              <div class="card-top-icon student-icon">
-                <i class="fa-solid fa-graduation-cap"></i>
+            <form id="studentLoginForm">
+              <div class="input-group-glass">
+                <i class="fa-solid fa-user input-icon"></i>
+                <input type="text" id="stuLoginId" placeholder="University ID (2026101)" required />
               </div>
-              <h2>Student Sign In</h2>
-              <p class="card-sub">Access events, your QR pass &amp; certificates</p>
-
-              <form id="studentLoginForm">
-                <div class="input-group-glass">
-                  <i class="fa-solid fa-id-card input-icon"></i>
-                  <input type="text" id="stuLoginId" placeholder="Student ID (2026101)" required />
-                </div>
-                <div class="input-group-glass">
-                  <i class="fa-solid fa-lock input-icon"></i>
-                  <input type="password" id="stuLoginPass" placeholder="Password (1234)" required />
-                  <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('stuLoginPass', this)">
-                    <i class="fa-regular fa-eye-slash"></i>
-                  </button>
-                </div>
-
-                <div class="form-options-row">
-                  <label class="checkbox-label">
-                    <input type="checkbox" checked /> Remember Me
-                  </label>
-                  <a href="#" class="forgot-link" onclick="fillStudentDemo(); return false;">Fill Demo</a>
-                </div>
-
-                <button type="submit" class="btn-login-primary">
-                  <i class="fa-solid fa-arrow-right-to-bracket"></i> Enter Student Portal
+              <div class="input-group-glass">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="stuLoginPass" placeholder="Password (1234)" required />
+                <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('stuLoginPass', this)">
+                  <i class="fa-regular fa-eye-slash"></i>
                 </button>
-              </form>
+              </div>
 
-              <div class="divider-or"><span>or</span></div>
+              <div class="form-options-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" checked /> Remember Me
+                </label>
+                <a href="#" class="forgot-link" onclick="fillStudentDemo(); return false;">Auto-Fill Demo</a>
+              </div>
 
-              <button type="button" class="btn-create-account" onclick="openRegisterModal()">
-                <i class="fa-solid fa-user-plus"></i> Create New Account
+              <button type="submit" class="btn-login-primary">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
               </button>
+            </form>
+
+            <div class="divider-or"><span>or</span></div>
+
+            <button type="button" class="btn-create-account" onclick="openRegisterModal()">
+              <i class="fa-solid fa-user-plus"></i> Create New Account
+            </button>
+          </div>
+
+          <!-- Admin Login Card -->
+          <div class="glass-login-card">
+            <div class="card-top-icon">
+              <i class="fa-solid fa-shield-halved"></i>
             </div>
+            <h2>Admin Login</h2>
+            <p class="card-sub">Login to manage the system</p>
 
-            <!-- Admin Login Form (Hidden until Admin Switch is clicked) -->
-            <div id="adminLoginBox" style="display:none;">
-              <div class="card-top-icon admin-icon">
-                <i class="fa-solid fa-shield-halved"></i>
+            <form id="adminLoginForm">
+              <div class="input-group-glass">
+                <i class="fa-solid fa-user-shield input-icon"></i>
+                <input type="text" id="adminLoginUser" placeholder="Admin Username (admin)" required />
               </div>
-              <h2>Admin Console</h2>
-              <p class="card-sub">Manage events &amp; per-event QR attendance</p>
-
-              <form id="adminLoginForm">
-                <div class="input-group-glass">
-                  <i class="fa-solid fa-user-shield input-icon"></i>
-                  <input type="text" id="adminLoginUser" placeholder="Admin Username (admin)" required />
-                </div>
-                <div class="input-group-glass">
-                  <i class="fa-solid fa-lock input-icon"></i>
-                  <input type="password" id="adminLoginPass" placeholder="Password (admin123)" required />
-                  <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('adminLoginPass', this)">
-                    <i class="fa-regular fa-eye-slash"></i>
-                  </button>
-                </div>
-
-                <div class="form-options-row">
-                  <label class="checkbox-label">
-                    <input type="checkbox" checked /> Stay Signed In
-                  </label>
-                  <a href="#" class="forgot-link" onclick="fillAdminDemo(); return false;">Fill Demo</a>
-                </div>
-
-                <button type="submit" class="btn-login-primary admin-btn">
-                  <i class="fa-solid fa-key"></i> Open Admin Console
+              <div class="input-group-glass">
+                <i class="fa-solid fa-lock input-icon"></i>
+                <input type="password" id="adminLoginPass" placeholder="Password (admin123)" required />
+                <button type="button" class="toggle-pass" onclick="togglePasswordVisibility('adminLoginPass', this)">
+                  <i class="fa-regular fa-eye-slash"></i>
                 </button>
-              </form>
-
-              <div class="admin-badge-note">
-                <i class="fa-solid fa-circle-check"></i> Organizer QR Terminal &amp; Event Rosters
               </div>
+
+              <div class="form-options-row">
+                <label class="checkbox-label">
+                  <input type="checkbox" checked /> Remember Me
+                </label>
+                <a href="#" class="forgot-link" onclick="fillAdminDemo(); return false;">Auto-Fill Demo</a>
+              </div>
+
+              <button type="submit" class="btn-login-primary">
+                <i class="fa-solid fa-arrow-right-to-bracket"></i> Login
+              </button>
+            </form>
+
+            <div class="admin-badge-note">
+              <i class="fa-solid fa-circle-check"></i> OUST Student Activities &amp; IT Directorate
             </div>
           </div>
         </div>
       </div>
     </main>
 
+    <!-- Bottom Footer Bar -->
     <footer class="landing-footer">
       <div class="footer-brand">
-        <svg viewBox="0 0 72 72" style="width:32px; height:32px;"><use href="#campusPulseLogo"/></svg>
+        <svg viewBox="0 0 100 68" style="width:36px; height:25px;"><use href="#oustOfficialPyramid"/></svg>
         <div>
-          <strong>CampusPulse</strong>
-          <span>Modern Event &amp; QR Check-In System</span>
+          <strong>OUST</strong>
+          <span>Obour University for Science &amp; Technology</span>
         </div>
       </div>
       <div class="footer-pillars">
-        <span><i class="fa-solid fa-qrcode"></i> Per-Event QR</span>
-        <span class="sep">•</span>
-        <span><i class="fa-solid fa-bolt"></i> Fast Check-In</span>
-        <span class="sep">•</span>
-        <span><i class="fa-solid fa-chart-line"></i> Smart Reports</span>
+        <span><i class="fa-regular fa-calendar"></i> Smart Events</span>
+        <span class="sep">|</span>
+        <span><i class="fa-solid fa-users"></i> Active Community</span>
+        <span class="sep">|</span>
+        <span><i class="fa-solid fa-trophy"></i> Better University</span>
       </div>
       <div class="footer-slogan">
-        Built for every screen size
+        Together for a brighter campus
       </div>
     </footer>
   </div>
 
   <!-- ==================== 2. ADMIN PORTAL DASHBOARD ==================== -->
   <div id="adminPortal" class="dashboard-layout" style="display:none;">
-    <div id="mobileDrawerBackdrop" class="mobile-drawer-backdrop" onclick="closeMobileSidebars()"></div>
-
-    <aside class="sidebar" id="adminSidebar">
+    <!-- Left Dark Navy Sidebar -->
+    <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="sidebar-logo-box">
-          <svg viewBox="0 0 72 72" class="brand-svg-lg"><use href="#campusPulseLogo"/></svg>
-          <h2>CampusPulse</h2>
+          <svg viewBox="0 0 100 68" class="pyramid-svg-lg"><use href="#oustOfficialPyramid"/></svg>
+          <h2>OUST</h2>
         </div>
-        <p>Organizer Control</p>
+        <p>Campus Events Portal</p>
       </div>
 
       <nav class="sidebar-menu" id="adminSidebarNav">
         <button class="menu-item active" data-tab="admin-dashboard" onclick="switchAdminTab('admin-dashboard', this)">
-          <i class="fa-solid fa-chart-pie"></i> <span>Dashboard</span>
+          <i class="fa-solid fa-house"></i> <span>Dashboard</span>
         </button>
         <button class="menu-item" data-tab="admin-events" onclick="switchAdminTab('admin-events', this)">
-          <i class="fa-regular fa-calendar-days"></i> <span>Events</span>
+          <i class="fa-regular fa-calendar-days"></i> <span>Events Management</span>
           <i class="fa-solid fa-chevron-right arrow-right"></i>
         </button>
         <button class="menu-item" data-tab="admin-create-event" onclick="switchAdminTab('admin-create-event', this)">
@@ -255,22 +236,22 @@
           <i class="fa-solid fa-chevron-right arrow-right"></i>
         </button>
         <button class="menu-item" data-tab="admin-students" onclick="switchAdminTab('admin-students', this)">
-          <i class="fa-solid fa-users"></i> <span>Members</span>
+          <i class="fa-solid fa-users"></i> <span>Student Management</span>
         </button>
         <button class="menu-item" data-tab="admin-qr" onclick="switchAdminTab('admin-qr', this)">
           <i class="fa-solid fa-qrcode"></i> <span>QR Attendance</span>
         </button>
         <button class="menu-item" data-tab="admin-reports" onclick="switchAdminTab('admin-reports', this)">
-          <i class="fa-solid fa-file-excel"></i> <span>Reports &amp; Export</span>
+          <i class="fa-solid fa-chart-column"></i> <span>Reports &amp; Analytics</span>
         </button>
         <button class="menu-item" data-tab="admin-colleges" onclick="switchAdminTab('admin-colleges', this)">
-          <i class="fa-solid fa-layer-group"></i> <span>Departments</span>
+          <i class="fa-solid fa-building-columns"></i> <span>Colleges Management</span>
         </button>
         <button class="menu-item" data-tab="admin-subjects" onclick="switchAdminTab('admin-subjects', this)">
-          <i class="fa-solid fa-book-open"></i> <span>Tracks &amp; Groups</span>
+          <i class="fa-solid fa-book-open"></i> <span>Subjects &amp; Groups</span>
         </button>
         <button class="menu-item" data-tab="admin-notifications" onclick="switchAdminTab('admin-notifications', this)">
-          <i class="fa-solid fa-bell"></i> <span>Broadcasts</span>
+          <i class="fa-solid fa-bell"></i> <span>Notifications</span>
           <span class="badge-red" id="adminNotifBadge">3</span>
         </button>
         <button class="menu-item" data-tab="admin-settings" onclick="switchAdminTab('admin-settings', this)">
@@ -282,26 +263,26 @@
       </nav>
 
       <div class="sidebar-campus-footer">
+        <div class="campus-visual-mini"></div>
         <div class="campus-overlay">
-          <strong>CampusPulse</strong>
-          <span>Plan. Check-In. Shine.</span>
+          <strong>OUST</strong>
+          <span>Discover. Participate. Connect.</span>
         </div>
       </div>
     </aside>
 
+    <!-- Main Content Shell -->
     <div class="main-shell">
+      <!-- Top Header -->
       <header class="topbar">
         <div class="topbar-left">
-          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar('admin')" aria-label="Toggle Menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
           <div class="search-bar">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="adminGlobalSearch" placeholder="Search events, members..." oninput="handleAdminSearch(this.value)" />
+            <input type="text" id="adminGlobalSearch" placeholder="Search for events, students..." oninput="handleAdminSearch(this.value)" />
           </div>
         </div>
         <div class="topbar-right">
-          <button type="button" class="theme-toggle-btn" onclick="toggleDarkMode()" title="Toggle Theme">
+          <button type="button" class="theme-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">
             <i class="fa-solid fa-moon"></i>
           </button>
           <button class="notif-bell-btn" onclick="switchAdminTab('admin-notifications')">
@@ -309,25 +290,29 @@
             <span class="bell-count" id="adminTopBellCount">3</span>
           </button>
           <div class="user-profile-pill">
-            <img src="https://ui-avatars.com/api/?name=Admin+Hub&background=6366F1&color=fff&bold=true" alt="Admin" />
+            <img src="https://ui-avatars.com/api/?name=Admin+OUST&background=0B6EF6&color=fff&bold=true" alt="Admin" />
             <span>Admin</span>
+            <i class="fa-solid fa-chevron-down"></i>
           </div>
         </div>
       </header>
 
+      <!-- Admin Content Views -->
       <main class="content-area">
-        <!-- VIEW 1: ADMIN DASHBOARD -->
+        <!-- VIEW 1: ADMIN DASHBOARD OVERVIEW -->
         <section id="view-admin-dashboard" class="admin-view active">
+          <!-- Welcome Banner with Campus Architecture Backdrop -->
           <div class="welcome-banner admin-banner">
             <div class="banner-text">
-              <h1>Welcome Back, Organizer!</h1>
-              <p>Track event check-ins, manage separate QR attendance lists per event, and export reports.</p>
+              <h1>Welcome Back, Admin! 👋</h1>
+              <p>Manage events, track attendance and make a difference in our university community.</p>
             </div>
             <div class="banner-campus-tag">
-              <span>LIVE QR HUB</span>
+              <span>OUST CAMPUS</span>
             </div>
           </div>
 
+          <!-- 5 Pastel KPI Cards -->
           <div class="kpi-grid-5">
             <div class="kpi-card pastel-blue">
               <div class="kpi-icon blue"><i class="fa-regular fa-calendar"></i></div>
@@ -343,7 +328,7 @@
               <div class="kpi-icon green"><i class="fa-solid fa-users"></i></div>
               <div class="kpi-info">
                 <h3 id="kpiTotalStudents">3,250</h3>
-                <span>Active Members</span>
+                <span>Total Students</span>
                 <small class="trend-up">↑ +120</small>
               </div>
               <i class="fa-solid fa-users kpi-watermark"></i>
@@ -353,7 +338,7 @@
               <div class="kpi-icon purple"><i class="fa-solid fa-clipboard-check"></i></div>
               <div class="kpi-info">
                 <h3 id="kpiTotalRegs">2,890</h3>
-                <span>Registrations</span>
+                <span>Total Registrations</span>
                 <small class="trend-up">↑ +150</small>
               </div>
               <i class="fa-solid fa-circle-check kpi-watermark"></i>
@@ -363,7 +348,7 @@
               <div class="kpi-icon teal"><i class="fa-solid fa-user-check"></i></div>
               <div class="kpi-info">
                 <h3 id="kpiTotalAttendees">2,420</h3>
-                <span>Total Check-Ins</span>
+                <span>Total Attendees</span>
                 <small class="trend-up">↑ +130</small>
               </div>
               <i class="fa-solid fa-users kpi-watermark"></i>
@@ -373,13 +358,14 @@
               <div class="kpi-icon orange"><i class="fa-regular fa-star"></i></div>
               <div class="kpi-info">
                 <h3 id="kpiAttendanceRate">87%</h3>
-                <span>Check-In Rate</span>
+                <span>Attendance Rate</span>
                 <small class="trend-up">↑ +2%</small>
               </div>
               <i class="fa-solid fa-chart-simple kpi-watermark"></i>
             </div>
           </div>
 
+          <!-- Middle Row: Attendance Analytics Chart + Upcoming Events -->
           <div class="dashboard-grid-2">
             <div class="panel-card">
               <div class="panel-header">
@@ -403,6 +389,7 @@
             </div>
           </div>
 
+          <!-- Bottom Row: Recent Activity + Quick Actions -->
           <div class="dashboard-grid-2">
             <div class="panel-card">
               <div class="panel-header">
@@ -421,13 +408,13 @@
                   <div class="tile-icon blue"><i class="fa-regular fa-calendar-plus"></i></div>
                   <span>Create Event</span>
                 </button>
-                <button class="quick-tile pastel-green" onclick="switchAdminTab('admin-qr')">
-                  <div class="tile-icon green"><i class="fa-solid fa-qrcode"></i></div>
-                  <span>Event QR Roster</span>
+                <button class="quick-tile pastel-green" onclick="switchAdminTab('admin-students')">
+                  <div class="tile-icon green"><i class="fa-solid fa-users-gear"></i></div>
+                  <span>Manage Students</span>
                 </button>
                 <button class="quick-tile pastel-purple" onclick="switchAdminTab('admin-reports')">
                   <div class="tile-icon purple"><i class="fa-solid fa-chart-pie"></i></div>
-                  <span>Reports &amp; Excel</span>
+                  <span>View Reports</span>
                 </button>
                 <button class="quick-tile pastel-orange" onclick="switchAdminTab('admin-settings')">
                   <div class="tile-icon orange"><i class="fa-solid fa-gear"></i></div>
@@ -444,7 +431,7 @@
             <div class="panel-header">
               <div>
                 <h2>Events Management</h2>
-                <p class="text-muted">Manage events, capacity, and jump directly to each event's QR attendance list</p>
+                <p class="text-muted">Manage all scheduled campus events, capacity, and real-time registration counts</p>
               </div>
               <button class="btn-primary" onclick="switchAdminTab('admin-create-event')">
                 <i class="fa-solid fa-plus"></i> New Event
@@ -459,7 +446,7 @@
                     <th>Date &amp; Time</th>
                     <th>Location</th>
                     <th>Registered</th>
-                    <th>QR Attended</th>
+                    <th>Status</th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -474,8 +461,8 @@
           <div class="panel-card max-w-800">
             <div class="panel-header">
               <div>
-                <h2>Create New Event</h2>
-                <p class="text-muted">Automatically initializes a dedicated QR attendance list for this event</p>
+                <h2>Create New Campus Event</h2>
+                <p class="text-muted">Publishing an event automatically notifies all enrolled students</p>
               </div>
             </div>
             <form id="createEventForm" class="modern-form">
@@ -491,7 +478,7 @@
                     <option value="AI">AI</option>
                     <option value="Competitions">Competitions</option>
                     <option value="Engineering">Engineering</option>
-                    <option value="Design">Design</option>
+                    <option value="Pharmacy">Pharmacy</option>
                   </select>
                 </div>
                 <div class="form-field">
@@ -516,33 +503,33 @@
                 <textarea id="evDesc" rows="3" placeholder="Brief summary of the event objectives and speakers..." required></textarea>
               </div>
               <div class="form-actions">
-                <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Publish Event</button>
+                <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Publish Event &amp; Notify Students</button>
                 <button type="button" class="btn-secondary" onclick="switchAdminTab('admin-dashboard')">Cancel</button>
               </div>
             </form>
           </div>
         </section>
 
-        <!-- VIEW 4: MEMBER MANAGEMENT -->
+        <!-- VIEW 4: STUDENT MANAGEMENT -->
         <section id="view-admin-students" class="admin-view" style="display:none;">
           <div class="panel-card">
             <div class="panel-header">
               <div>
-                <h2>Members Directory</h2>
-                <p class="text-muted">View registered members, add accounts, or inspect attendance counts</p>
+                <h2>Student Database Management</h2>
+                <p class="text-muted">View enrolled students, add new accounts, or inspect attendance scores</p>
               </div>
               <button class="btn-primary" onclick="openRegisterModal()">
-                <i class="fa-solid fa-user-plus"></i> Add Member
+                <i class="fa-solid fa-user-plus"></i> Add Student
               </button>
             </div>
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Member ID</th>
+                    <th>University ID</th>
                     <th>Full Name</th>
-                    <th>Department</th>
-                    <th>Track &amp; Group</th>
+                    <th>College / Faculty</th>
+                    <th>Subjects &amp; Group</th>
                     <th>Attended</th>
                     <th>Actions</th>
                   </tr>
@@ -553,75 +540,57 @@
           </div>
         </section>
 
-        <!-- VIEW 5: QR ATTENDANCE SCANNER & PER-EVENT SEPARATE ROSTER -->
+        <!-- VIEW 5: QR ATTENDANCE SCANNER (REAL CAMERA + PNG DECODER + MANUAL CHECK-IN) -->
         <section id="view-admin-qr" class="admin-view" style="display:none;">
           <div class="dashboard-grid-2">
-            <!-- Left: QR Scanner Terminal -->
             <div class="panel-card">
               <div class="panel-header">
-                <h3><i class="fa-solid fa-qrcode text-blue"></i> QR Check-In Scanner</h3>
+                <h3><i class="fa-solid fa-qrcode text-blue"></i> Live QR Check-In Terminal</h3>
               </div>
-              <p class="text-muted mb-16">Select an event and scan a member's QR pass via camera, PNG image, or Member ID.</p>
+              <p class="text-muted mb-16">Scan a student's official QR pass using your webcam, upload their downloaded QR PNG image, or enter their University ID.</p>
 
               <div class="form-field mb-16">
                 <label>1. Select Active Event</label>
-                <select id="qrEventSelect" onchange="onQrEventChanged(this.value)" required></select>
+                <select id="qrEventSelect" required></select>
               </div>
 
+              <!-- Real Webcam & Image QR Decoder Controls -->
               <div class="qr-scanner-controls">
                 <button type="button" class="btn-primary" onclick="startLiveCameraScanner()">
-                  <i class="fa-solid fa-camera"></i> Start Camera
+                  <i class="fa-solid fa-camera"></i> Start Webcam QR Scanner
                 </button>
                 <label class="btn-secondary" style="cursor:pointer; display:inline-flex; align-items:center; gap:6px;">
-                  <i class="fa-solid fa-image"></i> Scan QR PNG
+                  <i class="fa-solid fa-image"></i> Scan Uploaded QR PNG
                   <input type="file" accept="image/*" style="display:none;" onchange="scanQrImageFile(event)" />
                 </label>
               </div>
 
               <div id="webcamScannerArea" style="display:none; margin-top:14px; text-align:center;">
-                <video id="qrVideoPreview" autoplay playsinline style="width:100%; max-width:340px; border-radius:12px; border:2px solid #6366f1;"></video>
+                <video id="qrVideoPreview" autoplay playsinline style="width:100%; max-width:340px; border-radius:12px; border:2px solid #0b6ef6;"></video>
                 <button type="button" class="btn-danger-sm mt-12" onclick="stopLiveCameraScanner()">Stop Camera</button>
               </div>
 
               <form id="qrScanForm" class="modern-form mt-16">
                 <div class="form-field">
-                  <label>2. Enter Member ID or QR Payload</label>
+                  <label>2. Or Enter Student ID / Decoded QR Payload</label>
                   <div class="input-with-btn">
-                    <input type="text" id="qrStudentIdInput" placeholder="e.g. 2026101 or PULSE:2026101|Laila Hassan" required />
-                    <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Check In</button>
+                    <input type="text" id="qrStudentIdInput" placeholder="e.g. 2026101 or OUST:2026101|Mohamed Elsayed" required />
+                    <button type="submit" class="btn-primary"><i class="fa-solid fa-check"></i> Verify Check-In</button>
                   </div>
                 </div>
               </form>
 
               <div id="qrScanResultBox" class="scan-result-idle">
                 <i class="fa-solid fa-expand" style="font-size:24px; margin-bottom:6px;"></i>
-                <p>Ready to verify member QR pass</p>
+                <p>Ready to verify student QR pass</p>
               </div>
             </div>
 
-            <!-- Right: Separate Per-Event QR Attendees Roster (Names + IDs) -->
             <div class="panel-card">
               <div class="panel-header">
-                <div>
-                  <h3><i class="fa-solid fa-users-viewfinder text-blue"></i> Event QR Attendees List</h3>
-                  <p class="text-muted" id="selectedEventRosterSubtitle">Separate attendance list for selected event</p>
-                </div>
-                <span class="status-pill-registered" id="selectedEventRosterCount">0 Present</span>
+                <h3><i class="fa-solid fa-list-check text-blue"></i> Verified Check-In Logs</h3>
               </div>
-
-              <div class="table-responsive">
-                <table class="data-table">
-                  <thead>
-                    <tr>
-                      <th>#</th>
-                      <th>Member ID</th>
-                      <th>Attendee Name</th>
-                      <th>Check-In Time</th>
-                    </tr>
-                  </thead>
-                  <tbody id="perEventAttendeesTableBody"></tbody>
-                </table>
-              </div>
+              <div id="qrCheckinLogs" class="activity-feed"></div>
             </div>
           </div>
         </section>
@@ -632,27 +601,29 @@
             <div class="panel-header">
               <div>
                 <h2>Reports &amp; Attendance Analytics</h2>
-                <p class="text-muted">Department attendance breakdown &amp; instant Excel (.xlsx) export</p>
+                <p class="text-muted">Live faculty attendance breakdown &amp; instant Excel (.xlsx) export for actual attendees only</p>
               </div>
               <button class="btn-primary" style="background:#0f766e;" onclick="exportAttendanceExcel()">
-                <i class="fa-solid fa-file-excel"></i> Export Excel (.xlsx)
+                <i class="fa-solid fa-file-excel"></i> Export Ready Excel (.xlsx)
               </button>
             </div>
 
-            <h3 style="margin-bottom:12px; font-size:15px;"><i class="fa-solid fa-layer-group text-blue"></i> Attendance by Department</h3>
+            <!-- Live Faculty Breakdown Cards (Calculated dynamically from attended students) -->
+            <h3 style="margin-bottom:12px; font-size:15px; color:#0a1f3d;"><i class="fa-solid fa-building-columns text-blue"></i> Actual Attendance by Faculty / College</h3>
             <div class="reports-summary-grid" id="reportsCollegeCards"></div>
 
+            <!-- Live Preview Table of Actual Attendees Only -->
             <div style="margin-top:24px;">
-              <h3 style="margin-bottom:12px; font-size:15px;"><i class="fa-solid fa-user-check text-blue"></i> Verified Per-Event Check-Ins</h3>
+              <h3 style="margin-bottom:12px; font-size:15px; color:#0a1f3d;"><i class="fa-solid fa-user-check text-blue"></i> Verified Event Attendees List (Included in Excel)</h3>
               <div class="table-responsive">
                 <table class="data-table">
                   <thead>
                     <tr>
-                      <th>Event Name</th>
-                      <th>Member ID</th>
-                      <th>Attendee Name</th>
-                      <th>Department</th>
-                      <th>Check-In Time</th>
+                      <th>University ID</th>
+                      <th>Student Name</th>
+                      <th>Faculty / College</th>
+                      <th>Events Attended</th>
+                      <th>Attended Event Titles</th>
                     </tr>
                   </thead>
                   <tbody id="reportsAttendeesPreviewBody"></tbody>
@@ -662,31 +633,31 @@
           </div>
         </section>
 
-        <!-- VIEW 7: DEPARTMENTS -->
+        <!-- VIEW 7: COLLEGES MANAGEMENT -->
         <section id="view-admin-colleges" class="admin-view" style="display:none;">
           <div class="panel-card">
             <div class="panel-header">
-              <h2>Departments &amp; Chapters</h2>
+              <h2>Colleges Management</h2>
             </div>
             <div class="reports-summary-grid" id="collegesGrid"></div>
           </div>
         </section>
 
-        <!-- VIEW 8: TRACKS & GROUPS -->
+        <!-- VIEW 8: SUBJECTS & GROUPS -->
         <section id="view-admin-subjects" class="admin-view" style="display:none;">
           <div class="panel-card">
             <div class="panel-header">
-              <h2>Tracks &amp; Member Groups</h2>
+              <h2>Subjects &amp; Student Groups</h2>
             </div>
             <div class="table-responsive">
               <table class="data-table">
                 <thead>
                   <tr>
-                    <th>Track Code</th>
-                    <th>Track Name</th>
-                    <th>Department</th>
-                    <th>Groups</th>
-                    <th>Linked Event</th>
+                    <th>Course Code</th>
+                    <th>Subject Name</th>
+                    <th>College</th>
+                    <th>Active Groups</th>
+                    <th>Linked Events</th>
                   </tr>
                 </thead>
                 <tbody id="subjectsTableBody"></tbody>
@@ -695,21 +666,21 @@
           </div>
         </section>
 
-        <!-- VIEW 9: BROADCASTS -->
+        <!-- VIEW 9: NOTIFICATIONS & BROADCAST -->
         <section id="view-admin-notifications" class="admin-view" style="display:none;">
           <div class="dashboard-grid-2">
             <div class="panel-card">
               <div class="panel-header">
-                <h3><i class="fa-solid fa-bullhorn text-blue"></i> Send Broadcast</h3>
+                <h3><i class="fa-solid fa-bullhorn text-blue"></i> Broadcast Notification to All Students</h3>
               </div>
               <form id="broadcastForm" class="modern-form">
                 <div class="form-field">
                   <label>Notification Title *</label>
-                  <input type="text" id="notifTitle" placeholder="e.g. Room Update for AI Workshop" required />
+                  <input type="text" id="notifTitle" placeholder="e.g. Venue Change for AI Workshop" required />
                 </div>
                 <div class="form-field">
                   <label>Message Content *</label>
-                  <textarea id="notifMessage" rows="4" placeholder="Write announcement for members..." required></textarea>
+                  <textarea id="notifMessage" rows="4" placeholder="Write message to broadcast to all OUST students..." required></textarea>
                 </div>
                 <button type="submit" class="btn-primary"><i class="fa-solid fa-paper-plane"></i> Send Broadcast</button>
               </form>
@@ -717,7 +688,7 @@
 
             <div class="panel-card">
               <div class="panel-header">
-                <h3>Recent Announcements</h3>
+                <h3>Sent Broadcasts &amp; System Alerts</h3>
               </div>
               <div id="adminNotifHistoryList" class="activity-feed"></div>
             </div>
@@ -728,19 +699,19 @@
         <section id="view-admin-settings" class="admin-view" style="display:none;">
           <div class="panel-card max-w-800">
             <div class="panel-header">
-              <h2>System Settings</h2>
+              <h2>Portal System Settings</h2>
             </div>
             <div class="modern-form">
               <div class="form-field">
-                <label>Platform Name</label>
-                <input type="text" value="CampusPulse Events & QR Hub" readonly />
+                <label>University Name</label>
+                <input type="text" value="Obour University for Science & Technology (OUST)" readonly />
               </div>
               <div class="form-field">
-                <label>Active Season</label>
+                <label>Academic Term</label>
                 <input type="text" value="Fall / Winter 2026" />
               </div>
               <button class="btn-secondary" onclick="resetDemoDatabase()">
-                <i class="fa-solid fa-rotate"></i> Reset Demo Data
+                <i class="fa-solid fa-rotate"></i> Reset Demo Database to Defaults
               </button>
             </div>
           </div>
@@ -751,13 +722,14 @@
 
   <!-- ==================== 3. STUDENT PORTAL DASHBOARD ==================== -->
   <div id="studentPortal" class="dashboard-layout" style="display:none;">
-    <aside class="sidebar" id="studentSidebar">
+    <!-- Left Dark Navy Sidebar -->
+    <aside class="sidebar">
       <div class="sidebar-brand">
         <div class="sidebar-logo-box">
-          <svg viewBox="0 0 72 72" class="brand-svg-lg"><use href="#campusPulseLogo"/></svg>
-          <h2>CampusPulse</h2>
+          <svg viewBox="0 0 100 68" class="pyramid-svg-lg"><use href="#oustOfficialPyramid"/></svg>
+          <h2>OUST</h2>
         </div>
-        <p>Member Portal</p>
+        <p>Campus Events Portal</p>
       </div>
 
       <nav class="sidebar-menu" id="studentSidebarNav">
@@ -771,10 +743,10 @@
           <i class="fa-solid fa-star"></i> <span>My Events</span>
         </button>
         <button class="menu-item" data-tab="stu-qr" onclick="switchStudentTab('stu-qr', this)">
-          <i class="fa-solid fa-qrcode"></i> <span>My QR Pass</span>
+          <i class="fa-solid fa-qrcode"></i> <span>My QR Code</span>
         </button>
         <button class="menu-item" data-tab="stu-achievements" onclick="switchStudentTab('stu-achievements', this)">
-          <i class="fa-solid fa-award"></i> <span>Points &amp; Rank</span>
+          <i class="fa-solid fa-award"></i> <span>Certificates &amp; Rank</span>
         </button>
         <button class="menu-item" data-tab="stu-notifications" onclick="switchStudentTab('stu-notifications', this)">
           <i class="fa-solid fa-bell"></i> <span>Notifications</span>
@@ -789,25 +761,25 @@
       </nav>
 
       <div class="sidebar-campus-footer">
+        <div class="campus-visual-mini"></div>
         <div class="campus-overlay">
-          <span>Plan. Check-In. Shine.</span>
+          <span>Discover. Participate. Connect.</span>
         </div>
       </div>
     </aside>
 
+    <!-- Main Content Shell -->
     <div class="main-shell">
+      <!-- Top Header -->
       <header class="topbar">
         <div class="topbar-left">
-          <button type="button" class="mobile-menu-btn" onclick="toggleMobileSidebar('student')" aria-label="Toggle Menu">
-            <i class="fa-solid fa-bars"></i>
-          </button>
           <div class="search-bar">
             <i class="fa-solid fa-magnifying-glass"></i>
-            <input type="text" id="studentEventSearch" placeholder="Search events..." oninput="filterStudentEvents(this.value)" />
+            <input type="text" id="studentEventSearch" placeholder="Search for events..." oninput="filterStudentEvents(this.value)" />
           </div>
         </div>
         <div class="topbar-right">
-          <button type="button" class="theme-toggle-btn" onclick="toggleDarkMode()" title="Toggle Theme">
+          <button type="button" class="theme-toggle-btn" onclick="toggleDarkMode()" title="Toggle Dark Mode">
             <i class="fa-solid fa-moon"></i>
           </button>
           <button class="notif-bell-btn" onclick="switchStudentTab('stu-notifications')">
@@ -815,30 +787,35 @@
             <span class="bell-count" id="stuTopBellCount">3</span>
           </button>
           <div class="user-profile-pill">
-            <img id="stuTopAvatar" src="https://ui-avatars.com/api/?name=Laila+Hassan&background=6366F1&color=fff&bold=true" alt="Member" />
+            <img id="stuTopAvatar" src="https://ui-avatars.com/api/?name=Mohamed+Elsayed&background=0B6EF6&color=fff&bold=true" alt="Student" />
             <div class="pill-text">
-              <strong id="stuTopName">Laila Hassan</strong>
-              <span>Member</span>
+              <strong id="stuTopName">Mohamed Elsayed</strong>
+              <span>Student</span>
             </div>
+            <i class="fa-solid fa-chevron-down"></i>
           </div>
         </div>
       </header>
 
+      <!-- Student Content Views -->
       <main class="content-area">
+        <!-- VIEW 1: STUDENT DASHBOARD -->
         <section id="view-stu-dashboard" class="student-view active">
+          <!-- Welcome Banner -->
           <div class="welcome-banner student-banner">
             <div class="banner-text">
-              <h1>Welcome Back, <span id="stuWelcomeFirstName">Laila</span>!</h1>
-              <p>Discover exciting sessions, reserve your spot, and scan your personal QR pass at check-in.</p>
+              <h1>👋 Welcome Back, <span id="stuWelcomeFirstName">Mohamed</span>!</h1>
+              <p>Explore the latest events and be part of our university community.</p>
               <button class="btn-banner-cta" onclick="switchStudentTab('stu-all-events')">
-                Explore Events <i class="fa-solid fa-arrow-right"></i>
+                View Upcoming Events <i class="fa-solid fa-arrow-right"></i>
               </button>
             </div>
             <div class="banner-right-slogan">
-              <span>Grow<br />Together</span>
+              <span>Together<br />We Grow</span>
             </div>
           </div>
 
+          <!-- 4 Student KPI Cards -->
           <div class="kpi-grid-4">
             <div class="kpi-card pastel-blue">
               <div class="kpi-icon-circle blue"><i class="fa-regular fa-calendar"></i></div>
@@ -867,12 +844,13 @@
             <div class="kpi-card pastel-orange">
               <div class="kpi-icon-circle orange"><i class="fa-solid fa-star"></i></div>
               <div class="kpi-info">
-                <h3 id="stuKpiRate">80%</h3>
+                <h3 id="stuKpiRate">75%</h3>
                 <span>Attendance Rate</span>
               </div>
             </div>
           </div>
 
+          <!-- Middle Row: Upcoming Events Cards + Real Scannable Your QR Code -->
           <div class="student-main-split">
             <div class="navy-header-card">
               <div class="navy-card-top">
@@ -882,14 +860,15 @@
               <div class="event-cards-grid-3" id="stuDashboardEventsGrid"></div>
             </div>
 
+            <!-- Real Scannable QR Code Card -->
             <div class="navy-header-card qr-widget-card">
               <div class="navy-card-top">
-                <h3><i class="fa-solid fa-qrcode"></i> Your QR Pass</h3>
+                <h3><i class="fa-solid fa-qrcode"></i> Your QR Code</h3>
               </div>
               <div class="qr-widget-body">
                 <div id="studentDashboardQrContainer" class="real-qr-box"></div>
-                <span class="qr-id-caption" id="stuQrCaptionId">PULSE:2026101</span>
-                <p>Show this QR code to the organizer at event check-in</p>
+                <span class="qr-id-caption" id="stuQrCaptionId">OUST:2026101</span>
+                <p>Scan this code for attendance in registered events</p>
                 <button class="btn-download-qr" onclick="downloadStudentQR()">
                   <i class="fa-solid fa-download"></i> Download QR
                 </button>
@@ -897,6 +876,7 @@
             </div>
           </div>
 
+          <!-- Bottom Row: My Registered Events + Notifications -->
           <div class="student-main-split">
             <div class="navy-header-card">
               <div class="navy-card-top">
@@ -916,12 +896,13 @@
           </div>
         </section>
 
+        <!-- VIEW 2: ALL EVENTS -->
         <section id="view-stu-all-events" class="student-view" style="display:none;">
           <div class="panel-card">
             <div class="panel-header">
               <div>
-                <h2>All Events</h2>
-                <p class="text-muted">Browse workshops, hackathons, and community sessions</p>
+                <h2>All Campus Events</h2>
+                <p class="text-muted">Browse upcoming workshops, hackathons, and university seminars</p>
               </div>
               <div class="filter-pills">
                 <button class="pill-btn active" onclick="filterCategory('ALL', this)">All</button>
@@ -934,47 +915,51 @@
           </div>
         </section>
 
+        <!-- VIEW 3: MY REGISTERED EVENTS -->
         <section id="view-stu-my-events" class="student-view" style="display:none;">
           <div class="panel-card">
             <div class="panel-header">
               <div>
                 <h2>My Registered Events</h2>
-                <p class="text-muted">Keep your QR pass ready when arriving at the venue</p>
+                <p class="text-muted">Events you have signed up for — present your QR pass at the venue entrance</p>
               </div>
             </div>
             <div id="stuFullRegisteredList" class="registered-list-body"></div>
           </div>
         </section>
 
+        <!-- VIEW 4: MY QR CODE FULL VIEW (OFFICIAL OUST DIGITAL ID PASS) -->
         <section id="view-stu-qr" class="student-view" style="display:none;">
           <div class="panel-card max-w-600 text-center" style="margin: 0 auto;">
             <div class="id-pass-card">
               <div class="id-pass-header">
-                <svg viewBox="0 0 72 72" style="width:38px; height:38px;"><use href="#campusPulseLogo"/></svg>
+                <svg viewBox="0 0 100 68" style="width:44px; height:30px;"><use href="#oustOfficialPyramid"/></svg>
                 <div style="text-align:left;">
-                  <strong>CAMPUSPULSE PASS</strong>
-                  <span>VERIFIED EVENT CHECK-IN</span>
+                  <strong>OBOUR UNIVERSITY</strong>
+                  <span>FOR SCIENCE &amp; TECHNOLOGY</span>
                 </div>
               </div>
               <div class="id-pass-body">
                 <div id="studentLargeQrContainer" class="real-qr-box large"></div>
-                <h3 id="qrPassStudentName" class="mt-12">Laila Hassan</h3>
+                <h3 id="qrPassStudentName" class="mt-12">Mohamed Elsayed</h3>
                 <p id="qrPassStudentId" class="text-muted">ID: 2026101 • Computer Science</p>
-                <span class="status-pill-registered mt-12"><i class="fa-solid fa-shield-check"></i> Active QR Pass</span>
+                <span class="status-pill-registered mt-12"><i class="fa-solid fa-shield-check"></i> Verified ISO-18004 QR Pass</span>
               </div>
             </div>
             <button class="btn-primary mt-16" onclick="downloadStudentQR()">
-              <i class="fa-solid fa-download"></i> Download QR Pass (PNG)
+              <i class="fa-solid fa-download"></i> Download Official QR Pass (PNG)
             </button>
           </div>
         </section>
 
+        <!-- VIEW 5: CERTIFICATES & ACTIVITY LEADERBOARD -->
         <section id="view-stu-achievements" class="student-view" style="display:none;">
+          <!-- Feature 1: Activity Points, Badge & Campus Rank -->
           <div class="panel-card" style="margin-bottom:20px;">
             <div class="panel-header">
               <div>
-                <h2><i class="fa-solid fa-trophy text-gold"></i> Points &amp; Leaderboard</h2>
-                <p class="text-muted">Earn 100 points for every event you attend</p>
+                <h2><i class="fa-solid fa-trophy text-gold"></i> Activity Points &amp; Campus Leaderboard</h2>
+                <p class="text-muted">Earn 100 points for every event you attend and unlock official OUST badges</p>
               </div>
               <div id="stuBadgePill" class="status-pill-registered" style="font-size:13px; padding:6px 14px;"></div>
             </div>
@@ -984,10 +969,10 @@
                 <thead>
                   <tr>
                     <th>Rank</th>
-                    <th>Name</th>
-                    <th>Department</th>
-                    <th>Attended</th>
-                    <th>Points</th>
+                    <th>Student Name</th>
+                    <th>Faculty</th>
+                    <th>Events Attended</th>
+                    <th>Activity Points</th>
                     <th>Badge</th>
                   </tr>
                 </thead>
@@ -996,30 +981,33 @@
             </div>
           </div>
 
+          <!-- Feature 2: Digital Attendance Certificates -->
           <div class="panel-card">
             <div class="panel-header">
               <div>
-                <h2><i class="fa-solid fa-certificate text-blue"></i> Digital Certificates</h2>
-                <p class="text-muted">Preview and print certificates for your registered events</p>
+                <h2><i class="fa-solid fa-certificate text-blue"></i> My Digital Attendance Certificates</h2>
+                <p class="text-muted">Official verified certificates unlocked automatically after QR check-in</p>
               </div>
             </div>
             <div class="reports-summary-grid" id="stuCertificatesGrid"></div>
           </div>
         </section>
 
+        <!-- VIEW 6: NOTIFICATIONS -->
         <section id="view-stu-notifications" class="student-view" style="display:none;">
           <div class="panel-card">
             <div class="panel-header">
-              <h2>Notifications &amp; Announcements</h2>
+              <h2>Notifications &amp; Admin Broadcasts</h2>
             </div>
             <div id="stuFullNotifList" class="activity-feed"></div>
           </div>
         </section>
 
+        <!-- VIEW 7: MY PROFILE -->
         <section id="view-stu-profile" class="student-view" style="display:none;">
           <div class="panel-card max-w-600">
             <div class="panel-header">
-              <h2>My Profile</h2>
+              <h2>Student Profile</h2>
             </div>
             <div id="stuProfileDetails" class="modern-form"></div>
           </div>
@@ -1032,69 +1020,69 @@
   <div id="modalBackdrop" class="modal-backdrop" style="display:none;" onclick="closeAllModals(event)">
     <div id="registerStudentModal" class="modal-box" style="display:none;" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3>Create Member Account</h3>
+        <h3>Create Student Account</h3>
         <button class="close-modal" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <form id="registerStudentForm" class="modern-form">
         <div class="form-field">
-          <label>Member ID *</label>
-          <input type="text" id="regStuId" placeholder="e.g. 2026115" required />
+          <label>University ID *</label>
+          <input type="text" id="regStuId" placeholder="e.g. 2026110" required />
         </div>
         <div class="form-field">
           <label>Full Name *</label>
-          <input type="text" id="regStuName" placeholder="e.g. Kareem Adel" required />
+          <input type="text" id="regStuName" placeholder="e.g. Ahmed Hassan" required />
         </div>
         <div class="form-field">
-          <label>Department *</label>
+          <label>Faculty / College *</label>
           <select id="regStuFaculty">
             <option value="Computer Science">Computer Science</option>
             <option value="Engineering">Engineering</option>
-            <option value="Design & Media">Design &amp; Media</option>
-            <option value="Business & Analytics">Business &amp; Analytics</option>
+            <option value="Pharmacy">Pharmacy</option>
+            <option value="Business & BIS">Business &amp; BIS</option>
           </select>
         </div>
         <div class="form-field">
           <label>Password *</label>
           <input type="password" id="regStuPass" placeholder="Create password" required />
         </div>
-        <button type="submit" class="btn-primary w-100">Create Account &amp; Enter</button>
+        <button type="submit" class="btn-primary w-100">Create Account &amp; Login</button>
       </form>
     </div>
-
+    <!-- Digital Certificate Preview Modal -->
     <div id="certificateModal" class="modal-box" style="display:none; max-width:640px;" onclick="event.stopPropagation()">
       <div class="modal-header">
-        <h3><i class="fa-solid fa-award text-gold"></i> Participation Certificate</h3>
+        <h3><i class="fa-solid fa-award text-gold"></i> Official OUST Event Certificate</h3>
         <button class="close-modal" onclick="closeAllModals()"><i class="fa-solid fa-xmark"></i></button>
       </div>
       <div id="certificatePrintArea" class="cert-frame">
         <div class="cert-border-inner">
           <div class="cert-uni-header">
-            <svg viewBox="0 0 72 72" style="width:42px; height:42px;"><use href="#campusPulseLogo"/></svg>
+            <svg viewBox="0 0 100 68" style="width:48px; height:33px;"><use href="#oustOfficialPyramid"/></svg>
             <div>
-              <strong>CAMPUSPULSE</strong>
-              <span>VERIFIED EVENT CREDENTIAL</span>
+              <strong>OBOUR UNIVERSITY</strong>
+              <span>FOR SCIENCE &amp; TECHNOLOGY</span>
             </div>
           </div>
           <p class="cert-subtitle">CERTIFICATE OF PARTICIPATION</p>
-          <p class="cert-present-text">This certificate is awarded to</p>
-          <h2 id="certStudentName" class="cert-student-name">Laila Hassan</h2>
-          <p id="certStudentFaculty" class="cert-faculty-text">Computer Science • ID: 2026101</p>
-          <p class="cert-present-text">for participating in</p>
+          <p class="cert-present-text">This is proudly presented to</p>
+          <h2 id="certStudentName" class="cert-student-name">Mohamed Elsayed</h2>
+          <p id="certStudentFaculty" class="cert-faculty-text">Faculty of Computer Science • ID: 2026101</p>
+          <p class="cert-present-text">for actively attending and completing</p>
           <h3 id="certEventTitle" class="cert-event-title">Tech Innovation Workshop</h3>
           <div class="cert-footer-row">
             <div>
               <strong id="certEventDate">2026-12-10</strong>
               <span>Date Issued</span>
             </div>
-            <div class="cert-seal"><i class="fa-solid fa-circle-check"></i> VERIFIED</div>
+            <div class="cert-seal"><i class="fa-solid fa-stamp"></i> VERIFIED</div>
             <div>
-              <strong>CampusPulse Events Team</strong>
-              <span>QR Attendance System</span>
+              <strong>Student Activities Directorate</strong>
+              <span>OUST Obour Campus</span>
             </div>
           </div>
         </div>
       </div>
-      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px; flex-wrap:wrap;">
+      <div style="display:flex; gap:10px; justify-content:flex-end; margin-top:16px;">
         <button type="button" class="btn-secondary" onclick="closeAllModals()">Close</button>
         <button type="button" class="btn-primary" onclick="printCertificate()"><i class="fa-solid fa-print"></i> Print / Save PDF</button>
       </div>
